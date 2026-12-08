@@ -48,10 +48,22 @@ my pure-Python HNSW only matched it at ef=20 (93% recall).
 
 ### 2. Scaling up (GloVe-100, 20K to 200K vectors)
 
-Brute force grows with collection size (about **6.5 ms/query at 200K**), while
-HNSW query time stays nearly flat (see chart left). Exact numbers for every
-size are in `scale_results.csv`. At ef=50, HNSW overtakes brute force between
-20K and 50K vectors.
+Brute force time grows with collection size (about **6.5 ms/query at 200K**),
+while HNSW query time stays nearly flat (see chart, left). Exact numbers for
+every size and setting are in `scale_results.csv`. Using ef=50 as an example:
+
+| Vectors | Brute force ms | HNSW ms | HNSW recall@10 |
+|---|---|---|---|
+| 20,000 | 0.57 | 0.79 | 0.823 |
+| 50,000 | 2.45 | 0.86 | 0.754 |
+| 100,000 | 2.90 | 0.90 | 0.666 |
+| 200,000 | 6.47 | 0.92 | 0.611 |
+
+HNSW overtakes brute force somewhere between 20K and 50K vectors at ef=50.
+The exact crossover is uncertain, because the brute-force timings are not
+perfectly smooth (the 50K measurement may be noisy). Note also that at a fixed
+ef, recall falls as the collection grows: larger collections need a larger ef
+to keep accuracy.
 
 ### 3. Accuracy at 200K vectors: mine vs `hnswlib`
 
